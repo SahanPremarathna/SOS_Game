@@ -1,0 +1,117 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SOS — Human vs PC</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="title">
+        <h1>SOS — Human vs PC</h1>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span class="badge desktop-only">Keyboard: S/O | Arrows | Enter</span>
+          <div class="themeToggle" id="themeToggle" title="Toggle theme"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="size">Board size</label>
+        <input id="size" type="number" min="5" max="18" value="10" />
+      </div>
+
+      <div class="row">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+          <option value="expert">Expert</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <button id="newGameBtn">New game</button>
+      </div>
+
+      <fieldset class="pick">
+        <legend>Your letter</legend>
+        <label><input type="radio" name="letter" value="S" checked /> S</label>
+        <label><input type="radio" name="letter" value="O" /> O</label>
+      </fieldset>
+
+      <div class="seg">
+        <div class="pill">
+          <div class="k">Human</div>
+          <div class="v" id="humanScore">0</div>
+        </div>
+        <div class="pill">
+          <div class="k">PC<span id="difficultyBadge"></span></div>
+          <div class="v" id="pcScore">0</div>
+        </div>
+      </div>
+
+      <div class="turn">
+        <div>Turn: <strong id="turnWho">Human</strong></div>
+        <div id="turnMsg">Pick S or O</div>
+      </div>
+
+      <div class="row">
+        <button class="secondary" id="hintBtn">Quick tips</button>
+        <button class="secondary" id="resetLogBtn">Clear log</button>
+      </div>
+
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="card boardCard">
+      <div class="boardTop">
+        <div class="hint">
+          Click cell or use keyboard controls
+        </div>
+        <div class="smallBtns">
+          <button class="secondary" id="undoBtn" title="Undo last move">Undo</button>
+        </div>
+      </div>
+
+      <div class="gridWrap" id="gridWrap">
+        <div id="board"></div>
+      </div>
+
+      <div class="hint" id="footerHint">Scoring gives an extra turn</div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="gameOverModal" id="gameOverModal">
+    <div class="gameOverContent" id="gameOverContent">
+      <div class="resultIcon" id="resultIcon">🏆</div>
+      <h2 class="gameOverTitle" id="gameOverTitle">Victory!</h2>
+      <p class="gameOverSubtitle" id="gameOverSubtitle">You dominated the game!</p>
+      
+      <div class="finalScore">
+        <div class="scoreBox" id="humanScoreBox">
+          <div class="scoreLabel">You</div>
+          <div class="scoreValue" id="humanFinalScore">0</div>
+        </div>
+        <div class="scoreBox" id="pcScoreBox">
+          <div class="scoreLabel">PC</div>
+          <div class="scoreValue" id="pcFinalScore">0</div>
+        </div>
+      </div>
+
+      <div class="gameOverButtons">
+        <button id="playAgainBtn">Play Again</button>
+        <button class="secondary" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
+
+
