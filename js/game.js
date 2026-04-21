@@ -28,6 +28,7 @@ export class SOSGame {
     this.kbRow = 0;
     this.kbCol = 0;
     this.undoState = null;
+    this.lastPcMove = null;
 
     this.bindEvents();
   }
@@ -37,6 +38,13 @@ export class SOSGame {
   }
 
   bindEvents() {
+    this.dom.sizeDownBtn.addEventListener("click", () => {
+      this.dom.sizeEl.value = String(Math.max(5, parseInt(this.dom.sizeEl.value, 10) - 1));
+    });
+    this.dom.sizeUpBtn.addEventListener("click", () => {
+      this.dom.sizeEl.value = String(Math.min(18, parseInt(this.dom.sizeEl.value, 10) + 1));
+    });
+
     this.dom.hintBtn.addEventListener("click", () => {
       this.log("<b>Controls:</b> S/O selects letter, arrows move, Enter places.");
       this.log(`<b>${this.difficulty.toUpperCase()}:</b> ${DIFFICULTY_TIPS[this.difficulty]}`);
@@ -216,7 +224,8 @@ export class SOSGame {
       gameOver: this.gameOver,
       kbRow: this.kbRow,
       kbCol: this.kbCol,
-      completedSOS: deepCloneSequences(this.completedSOS)
+      completedSOS: deepCloneSequences(this.completedSOS),
+      lastPcMove: this.lastPcMove ? { ...this.lastPcMove } : null
     };
 
     this.dom.undoBtn.disabled = false;
@@ -233,6 +242,7 @@ export class SOSGame {
     this.kbRow = this.undoState.kbRow;
     this.kbCol = this.undoState.kbCol;
     this.completedSOS = deepCloneSequences(this.undoState.completedSOS);
+    this.lastPcMove = this.undoState.lastPcMove ? { ...this.undoState.lastPcMove } : null;
 
     this.undoState = null;
     this.dom.undoBtn.disabled = true;
@@ -297,6 +307,9 @@ export class SOSGame {
         if (!value && this.turn === "H" && !this.gameOver) cell.classList.add("clickable");
         if (r === this.kbRow && c === this.kbCol && this.turn === "H" && !this.gameOver) {
           cell.classList.add("kbFocus");
+        }
+        if (this.lastPcMove && r === this.lastPcMove.r && c === this.lastPcMove.c) {
+          cell.classList.add("pcLastMove");
         }
 
         cell.addEventListener("click", () => {
@@ -518,6 +531,7 @@ export class SOSGame {
       return;
     }
 
+    this.lastPcMove = { r: choice.r, c: choice.c };
     const scored = this.placeAndScore("P", choice.r, choice.c, choice.letter);
 
     this.renderBoard();
@@ -545,15 +559,18 @@ export class SOSGame {
   newGame() {
     this.N = this.clamp(parseInt(this.dom.sizeEl.value || "10", 10), 5, 18);
     this.dom.sizeEl.value = String(this.N);
-    this.difficulty = this.dom.difficultyEl.value;
+    this.difficulty = document.querySelector('input[name="difficulty"]:checked')?.value || "medium";
+
+    const pcFirst = document.querySelector('input[name="startingPlayer"]:checked')?.value === "pc";
 
     this.humanScore = 0;
     this.pcScore = 0;
-    this.turn = "H";
+    this.turn = pcFirst ? "P" : "H";
     this.gameOver = false;
     this.kbRow = 0;
     this.kbCol = 0;
     this.undoState = null;
+    this.lastPcMove = null;
 
     this.dom.undoBtn.disabled = true;
 
@@ -563,7 +580,14 @@ export class SOSGame {
     this.hideGameOverModal();
 
     this.log(`<b>New game</b> - ${this.N}x${this.N}, <b>${this.difficulty.toUpperCase()}</b>`);
-    this.dom.turnMsgEl.textContent = "Your turn";
-    this.renderBoard();
+
+    if (pcFirst) {
+      this.dom.turnMsgEl.textContent = "PC is thinking...";
+      this.renderBoard();
+      setTimeout(() => this.pcMove(), 400);
+    } else {
+      this.dom.turnMsgEl.textContent = "Your turn";
+      this.renderBoard();
+    }
   }
 }

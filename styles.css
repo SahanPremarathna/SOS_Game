@@ -436,6 +436,12 @@
       box-shadow: 0 0 0 4px rgba(96,165,250,0.2), 0 4px 12px rgba(0,0,0,0.15);
     }
 
+    .cell.pcLastMove{
+      background: linear-gradient(180deg, rgba(248,113,113,0.35), rgba(239,68,68,0.15));
+      border-color: rgba(248,113,113,0.6);
+      box-shadow: 0 0 0 2px rgba(248,113,113,0.3), 0 4px 12px rgba(0,0,0,0.15);
+    }
+
     .linesCanvas{
       position: absolute;
       top: 0;
@@ -675,12 +681,247 @@
       animation: floatEmoji 2s ease forwards;
     }
 
+    /* ─── Settings Panel ─────────────────────────────── */
+    .settingsPanel {
+      position: relative;
+      background: rgba(0,0,0,0.15);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .settingsPanel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #60a5fa, #a855f7, #22c55e, #f59e0b);
+      z-index: 1;
+    }
+
+    .settingRow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .settingRow:last-child {
+      border-bottom: none;
+    }
+
+    .settingRow:hover {
+      background: rgba(255,255,255,0.03);
+    }
+
+    .settingIcon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, rgba(96,165,250,0.2), rgba(168,85,247,0.15));
+      border: 1px solid rgba(96,165,250,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .settingLabel {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      width: 42px;
+      flex-shrink: 0;
+    }
+
+    /* ─── Size +/− Control ────────────────────────────── */
+    .sizeControl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .sizeControl input[type="number"] {
+      width: 46px;
+      text-align: center;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 4px 6px;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .sizeControl input[type="number"]:focus {
+      border-color: var(--accent);
+    }
+
+    .sizeControl input[type="number"]::-webkit-inner-spin-button,
+    .sizeControl input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .iconBtn {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 7px;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .iconBtn:hover {
+      background: rgba(96,165,250,0.18);
+      border-color: rgba(96,165,250,0.45);
+      color: var(--accent);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .iconBtn:active {
+      transform: scale(0.88);
+    }
+
+    /* ─── Segmented Control ───────────────────────────── */
+    .segControl {
+      display: flex;
+      flex: 1;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+      margin-left: auto;
+    }
+
+    .segControl input[type="radio"] {
+      display: none;
+    }
+
+    .segControl label {
+      flex: 1;
+      text-align: center;
+      padding: 5px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.18s ease;
+      user-select: none;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .segControl label:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .segControl input[type="radio"]:checked + label {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 6px rgba(96,165,250,0.4);
+    }
+
+    /* Difficulty per-option colors */
+    #diff-easy:checked + label {
+      background: #16a34a;
+      box-shadow: 0 1px 6px rgba(22,163,74,0.45);
+    }
+    #diff-medium:checked + label {
+      background: #d97706;
+      box-shadow: 0 1px 6px rgba(217,119,6,0.45);
+    }
+    #diff-hard:checked + label {
+      background: #dc2626;
+      box-shadow: 0 1px 6px rgba(220,38,38,0.45);
+    }
+    #diff-expert:checked + label {
+      background: #7c3aed;
+      box-shadow: 0 1px 6px rgba(124,58,237,0.45);
+    }
+
+    /* Letter seg: bigger font */
+    .letterSeg label {
+      font-size: 15px;
+      padding: 5px 4px;
+    }
+
+    /* ─── New Game Button override ────────────────────── */
+    #newGameBtn {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, rgba(96,165,250,0.35), rgba(168,85,247,0.3));
+      border: 1px solid rgba(96,165,250,0.4);
+      border-radius: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #newGameBtn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    #newGameBtn:hover::after {
+      transform: translateX(100%);
+    }
+
+    #newGameBtn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 18px rgba(96,165,250,0.28), 0 2px 8px rgba(168,85,247,0.18);
+      border-color: rgba(96,165,250,0.6);
+    }
+
+    #newGameBtn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    /* ─── Hide old .pick / .row label styles from settings ─ */
+    .pick { display: none; }
+
     /* Mobile optimizations */
     @media (max-width: 500px){
       .badge.desktop-only{
         display: none;
       }
-      
+
       .gridWrap{
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;

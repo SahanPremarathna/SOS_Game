@@ -18,30 +18,56 @@
         </div>
       </div>
 
-      <div class="row">
-        <label for="size">Board size</label>
-        <input id="size" type="number" min="5" max="18" value="10" />
+      <div class="settingsPanel">
+        <div class="settingRow">
+          <div class="settingIcon">⊞</div>
+          <span class="settingLabel">Board</span>
+          <div class="sizeControl">
+            <button class="iconBtn" id="sizeDown" type="button">−</button>
+            <input id="size" type="number" min="5" max="18" value="10" />
+            <button class="iconBtn" id="sizeUp" type="button">+</button>
+          </div>
+        </div>
+
+        <div class="settingRow">
+          <div class="settingIcon">⚡</div>
+          <span class="settingLabel">Level</span>
+          <div class="segControl diffSeg">
+            <input type="radio" name="difficulty" id="diff-easy" value="easy">
+            <label for="diff-easy">Easy</label>
+            <input type="radio" name="difficulty" id="diff-medium" value="medium" checked>
+            <label for="diff-medium">Mid</label>
+            <input type="radio" name="difficulty" id="diff-hard" value="hard">
+            <label for="diff-hard">Hard</label>
+            <input type="radio" name="difficulty" id="diff-expert" value="expert">
+            <label for="diff-expert">Pro</label>
+          </div>
+        </div>
+
+        <div class="settingRow">
+          <div class="settingIcon">▶</div>
+          <span class="settingLabel">First</span>
+          <div class="segControl">
+            <input type="radio" name="startingPlayer" id="sp-human" value="human" checked>
+            <label for="sp-human">You</label>
+            <input type="radio" name="startingPlayer" id="sp-pc" value="pc">
+            <label for="sp-pc">PC</label>
+          </div>
+        </div>
+
+        <div class="settingRow">
+          <div class="settingIcon">◆</div>
+          <span class="settingLabel">Letter</span>
+          <div class="segControl letterSeg">
+            <input type="radio" name="letter" id="letter-s" value="S" checked>
+            <label for="letter-s">S</label>
+            <input type="radio" name="letter" id="letter-o" value="O">
+            <label for="letter-o">O</label>
+          </div>
+        </div>
       </div>
 
-      <div class="row">
-        <label for="difficulty">Difficulty</label>
-        <select id="difficulty">
-          <option value="easy">Easy</option>
-          <option value="medium" selected>Medium</option>
-          <option value="hard">Hard</option>
-          <option value="expert">Expert</option>
-        </select>
-      </div>
-
-      <div class="row">
-        <button id="newGameBtn">New game</button>
-      </div>
-
-      <fieldset class="pick">
-        <legend>Your letter</legend>
-        <label><input type="radio" name="letter" value="S" checked /> S</label>
-        <label><input type="radio" name="letter" value="O" /> O</label>
-      </fieldset>
+      <button id="newGameBtn">↺ New Game</button>
 
       <div class="seg">
         <div class="pill">
